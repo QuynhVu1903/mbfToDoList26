@@ -1,11 +1,11 @@
-let todos = JSON.parse(localStorage.getItem("todos")) || []; 
+let todos = JSON.parse(localStorage.getItem("todos")) || [];
 // Lấy chữ trong localStorage → đổi lại thành mảng JS
 // Nếu chưa có gì trong localStorage → dùng mảng rỗng []
 
 function add() {
     let text = document.getElementById("text").value;
     if (!text) return; //dừng lại không làm nữa
-    
+
 
     todos.push({
         text: text,
@@ -28,28 +28,43 @@ function saveTodos() {
 
 function render() {
     let list = document.getElementById("toDoList");
-    list.innerHTML = ""; 
+    list.innerHTML = "";
     // Xóa toàn bộ todo cũ trên giao diện
     // để vẽ lại từ đầu (tránh bị lặp)
 
-    for (let i = 0; i < todos.length; i++){
-            const li = document.createElement("li"); // tạo thẻ li mới, thẻ này mới chi có trong js
-    li.innerHTML = `
+    for (let i = 0; i < todos.length; i++) {
+        if(todos[i].done === true) continue; // nếu tích rồi thì bỏ qua lần lặp này
+        const li = document.createElement("li"); // tạo thẻ li mới, thẻ này mới chi có trong js
+
+        // Gán HTML bên trong cho thẻ li 
+        // label: Có label → bấm vào chữ cũng tick được
+        li.innerHTML = `
     
     <label> 
     <div>
         <input type="checkbox">
-        <div class="textCheckbox">${todos[i]}</div>
-    <div>
+        <div class="textCheckbox">${todos[i].text}</div>
+    </div>
     </label>
     
-    `; // Gán HTML bên trong cho thẻ li 
-    // label: Có label → bấm vào chữ cũng tick được
-    // todos[i] = từng phần tử trong mảng todos, render() không quan tâm người dùng vừa nhập gì,
-    //  Nó chỉ quan tâm mảng todos hiện tại có gì
+    `;
+        //input đọc và lấy trạng thái ban đầu của box từ object luôn là chưa tích
+        // todos[i] = từng phần tử trong mảng todos, render() không quan tâm người dùng vừa nhập gì,
+        //  Nó chỉ quan tâm mảng todos hiện tại có gì
 
-    list.appendChild(li);
-    // Gắn thẻ <li> vừa tạo vào trong <ul>
+        const checkbox = li.querySelector("input");
+        //nếu có sự thay đổi trong input thì hàm dưới sẽ hoạt động
+        //và todo[i].done sẽ chuyển sang trạng thái được tích
+        checkbox.addEventListener("change", function () {
+            todos[i].done = true; // người dùng tích 
+            // lưu trạng thái mới của checkbox
+            saveTodos();
+            location.reload(); //sau khi tích sẽ biến mất và chuyển sang completed
+            
+        });
+
+        list.appendChild(li);
+        // Gắn thẻ <li> vừa tạo vào trong <ul>
     }
 }
 
