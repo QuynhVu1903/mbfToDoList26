@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: antiquewhite;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.containerMother {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* ===== MAIN ===== */
+.container {
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    margin-top: 80px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    width: 100%;
+    max-width: 500px;
+    gap: 15px;
+}
+
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    font-weight: bold;
+}
+.h1 {
+    font-size: 30px;
+}
+
+/* ===== MENU ===== */
+.item2 {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 2px solid #ddd;
+    
+}
+
+.item2 div {
+    flex: 1;
+    text-align: center;
+    
+}
+
+.item2 a {
+    display: inline-block;
+    width: 100%;
+    padding: 10px 0;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    
+}
+.div2 {
+    border-bottom: 4px solid #0d6efd;
+}
+
+/* tab đang chọn */
+.item2 a.active {
+    color: #0d6efd;
+    border-bottom: 3px solid #0d6efd;
+}
+
+/* ===== INPUT + BUTTON ===== */
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.nutBam {
+    display: flex;
+    gap: 10px;
+    justify-content: space-evenly;
+}
+
+
+#text {
+    flex: 1;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 0 12px;
+    font-size: 14px;
+}
+
+#nut {
+    height: 40px;
+    padding: 0 24px;
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+#nut:hover {
+    opacity: 0.9;
+}
+
+/* ===== TODO LIST ===== */
+li {
+  list-style: none;
+  padding-bottom: 5px;
+}
+label > div {
+    display: flex;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+input[type="checkbox"]:checked + .textCheckbox { /*Khi checkbox được tick 
+                                        → .textCheckbox phía sau bị gạch ngang*/
+  text-decoration: line-through;
+  color: black;
+}
+.textCheckbox {
+    padding-left: 5px;
+    
+}
+
+
+
+/* ===== TODO LIST ===== */
+#toDoList {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+#toDoList li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+#toDoList li input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+/* todo đã hoàn thành */
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* ===== DELETE BUTTON ===== */
+.delete-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #999;
+}
+
+.delete-btn:hover {
+    color: red;
+}
