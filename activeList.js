@@ -3,7 +3,7 @@ let todos = JSON.parse(localStorage.getItem("todos")) || [];
 // Nếu chưa có gì trong localStorage → dùng mảng rỗng []
 
 function add() {
-    let text = document.getElementById("text").value;
+    let text = document.getElementById("text").value.trim();
     if (!text) return; //dừng lại không làm nữa
 
 
@@ -70,4 +70,4 @@ function render() {
 
 render();
 // add() chỉ chạy khi bấm nút Add, Còn render(); cuối file chạy NGAY KHI TRANG VỪA LOAD
-// nên nếu không bấm nút add thì trang trống không nếu không gọi render ở cuối
+// nên nếu không bấm nút add thì khi bấm load lại, trang sẽ trống không nếu không gọi render ở cuối
