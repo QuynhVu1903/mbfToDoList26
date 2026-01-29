@@ -3,7 +3,7 @@ let todos = JSON.parse(localStorage.getItem("todos")) || [];
 // Nếu chưa có gì trong localStorage → dùng mảng rỗng []
 
 function add() {
-    let text = document.getElementById("text").value;
+    let text = document.getElementById("text").value.trim();
     if (!text) return; //dừng lại không làm nữa
 
 

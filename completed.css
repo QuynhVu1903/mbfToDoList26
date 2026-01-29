@@ -12,23 +12,10 @@ body {
 .containerMother {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    max-height: 300px; 
-    overflow-y: auto;
-    /* hiện thanh kéo dọc khi quá dài */
-    overflow-x: hidden;
-    /* tránh kéo ngang */
+    min-height: 200px;
+
 }
 
-.containerMother::-webkit-scrollbar {
-  width: 6px;
-}
-
-.containerMother::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 4px;
-}
 /* ===== MAIN ===== */
 .container {
     background-color: #f4f4f4;
@@ -41,7 +28,11 @@ body {
     width: 100%;
     max-width: 500px;
     gap: 15px;
+    max-height: 500px;
+    padding-bottom: 35px;
 }
+
+
 
 /* ===== HEADER ===== */
 .header {
@@ -81,7 +72,7 @@ body {
     border-bottom: 4px solid #0d6efd;
 }
 
-/* tab đang chọn */
+/* tab đang chọn, border-bottom màu xanh */
 .item2 a.active {
     color: #0d6efd;
     border-bottom: 3px solid #0d6efd;
@@ -138,7 +129,18 @@ li {
 }
 
 /* ===== TODO LIST ===== */
+.list {
+    max-height: 290px;
+    padding: 10px;
+    overflow-y: auto;
+    word-break: break-word;
+    /* xuống dòng khi cần */
+    overflow-wrap: break-word;
+    /* hỗ trợ thêm */
+    white-space: normal;
+    /* cho phép xuống dòng */
 
+}
 
 li {
     list-style: none;
