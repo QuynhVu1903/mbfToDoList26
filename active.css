@@ -12,8 +12,8 @@ body {
 .containerMother {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
+    min-height: 200px;
+
 }
 
 /* ===== MAIN ===== */
@@ -24,10 +24,23 @@ body {
     padding: 25px;
     margin-top: 80px;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
     width: 100%;
     max-width: 500px;
     gap: 15px;
+
+}
+
+.list {
+    max-height: 300px;
+    padding: 10px;
+    overflow-y: auto;
+    word-break: break-word;
+    /* xuống dòng khi cần */
+    overflow-wrap: break-word;
+    /* hỗ trợ thêm */
+    white-space: normal;
+    /* cho phép xuống dòng */
 }
 
 /* ===== HEADER ===== */
@@ -35,6 +48,7 @@ body {
     text-align: center;
     font-weight: bold;
 }
+
 .h1 {
     font-size: 30px;
 }
@@ -44,13 +58,13 @@ body {
     display: flex;
     justify-content: space-around;
     border-bottom: 2px solid #ddd;
-    
+
 }
 
 .item2 div {
     flex: 1;
     text-align: center;
-    
+
 }
 
 .item2 a {
@@ -60,8 +74,9 @@ body {
     text-decoration: none;
     color: black;
     font-weight: bold;
-    
+
 }
+
 .div2 {
     border-bottom: 4px solid #0d6efd;
 }
@@ -78,6 +93,7 @@ body {
     flex-direction: column;
     gap: 10px;
 }
+
 .nutBam {
     display: flex;
     gap: 10px;
@@ -112,48 +128,32 @@ body {
 
 /* ===== TODO LIST ===== */
 li {
-  list-style: none;
-  padding-bottom: 5px;
+    list-style: none;
+    padding-bottom: 5px;
 }
-label > div {
+
+label>div {
     display: flex;
 }
 
 input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
+    width: 16px;
+    height: 16px;
 }
 
-input[type="checkbox"]:checked + .textCheckbox { /*Khi checkbox được tick 
+input[type="checkbox"]:checked+.textCheckbox {
+    /*Khi checkbox được tick 
                                         → .textCheckbox phía sau bị gạch ngang*/
-  text-decoration: line-through;
-  color: black;
+    text-decoration: line-through;
+    color: black;
 }
+
 .textCheckbox {
     padding-left: 5px;
-    
+
 }
 
 
-
-/* ===== TODO LIST ===== */
-#toDoList {
-    list-style: none;
-    padding: 0;
-    margin-top: 10px;
-}
-
-#toDoList li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-}
-
-#toDoList li input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-}
 
 /* todo đã hoàn thành */
 .completed {
