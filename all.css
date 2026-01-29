@@ -12,8 +12,8 @@ body {
 .containerMother {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
+    min-height: 200px;
+    
 }
 
 /* ===== MAIN ===== */
@@ -28,6 +28,21 @@ body {
     width: 100%;
     max-width: 500px;
     gap: 15px;
+    max-height: 500px;
+    
+}
+
+.list {
+    max-height: 290px;
+    padding: 10px;
+    overflow-y: auto;
+    word-break: break-word;
+    /* xuống dòng khi cần */
+    overflow-wrap: break-word;
+    /* hỗ trợ thêm */
+    white-space: normal;
+    /* cho phép xuống dòng */
+
 }
 
 /* ===== HEADER ===== */
@@ -65,17 +80,22 @@ body {
 }
 
 .div1 {
-    border-bottom: 4px solid #1677ff;
-    
-    
+    border-bottom: 4px solid #0d6efd;
 }
 
+/* tab đang chọn */
+.item1 a.active {
+    color: #0d6efd;
+    border-bottom: 3px solid #0d6efd;
+}
 
 /* ===== INPUT + BUTTON ===== */
 .main {
     display: flex;
     flex-direction: column;
     gap: 10px;
+
+
 }
 .nutBam {
     display: flex;
@@ -133,18 +153,4 @@ input[type="checkbox"]:checked + .textCheckbox { /*Khi checkbox được tick
 .textCheckbox {
     padding-left: 5px;
     
-}
-
-/* ===== DELETE BUTTON ===== */
-.delete-btn {
-    margin-left: auto;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 18px;
-    color: #999;
-}
-
-.delete-btn:hover {
-    color: red;
 }
